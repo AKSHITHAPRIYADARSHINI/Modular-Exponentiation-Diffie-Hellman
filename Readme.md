@@ -1,92 +1,235 @@
-# **Caesar Cipher Encryption Program**
-A simple Python program that performs **Encryption**, **Decryption**, and **Brute-Force Attacks** using the classical **Caesar Cipher** technique.
+# **🔐 Crypto Tool — Modular Exponentiation & Diffie–Hellman Key Exchange**
+
+A Python-based cryptography tool that demonstrates:
+
+- **Modular Exponentiation** using the **Square & Multiply** algorithm  
+- **Diffie–Hellman Key Exchange (DHKE)** with input validation, prime checking, and shared key generation  
+
+The tool is fully **user-interactive**, prevents invalid inputs, and ensures correct cryptographic behavior.
 
 ---
 
-## ⭐ **Overview**
-The Caesar Cipher shifts each letter of the alphabet by a fixed key.  
-This program demonstrates:
-
-- ✔ **Encrypting** plaintext  
-- ✔ **Decrypting** ciphertext  
-- ✔ **Brute force attack** (trying all 26 keys)  
-- ✔ Menu-driven interface  
-- ✔ Case sensitivity (keeps uppercase/lowercase)  
-- ✔ Preserves spaces, numbers, and punctuation  
+## **📦 Features**
+- User input validation  
+- Prime number verification  
+- Alpha (base) validation  
+- Square-and-Multiply algorithm  
+- Full Diffie–Hellman key exchange  
+- Shared key verification  
+- Clear error handling  
 
 ---
 
-## 🚀 **Features**
-- **Encryption:** Shifts letters forward by the key  
-- **Decryption:** Reverses the shift using the key  
-- **Brute Force:** Tests all possible keys (0–25)  
-- **Error Handling:** Warns for invalid key inputs  
-- Works on **Windows, macOS, and Linux**
+## **🧠 Algorithms Explained**
 
 ---
 
-## 📂 **Files Included**
-caesar_cipher.py
+## **1️⃣ Modular Exponentiation (Square & Multiply)**
+
+Efficiently computes:
+
+\[
+x^y \mod n
+\]
+
+The exponent is converted to **binary**.  
+The algorithm then **squares** every step and **multiplies** only when the binary bit is 1.
+### **📘 Visual**
+Exponent (y) = 13 → binary = 1101
+
+Process left to right:
+1 → Square → Multiply
+1 → Square → Multiply
+0 → Square
+1 → Square → Multiply
+
+Fast, efficient, reduces computational cost!
+
+yaml
+Copy code
+
+---
+
+### **2️⃣ Diffie–Hellman Key Exchange (DHKE)**
+
+Two users (Alice and Bob) agree on:
+
+- Prime modulus **p**  
+- Base **α** (must be 2…p−2)  
+
+Each chooses a private key:
+
+- Alice → a  
+- Bob → b  
+
+They compute public keys:
+
+A = α^a mod p
+B = α^b mod p
+
+vbnet
+Copy code
+
+Then compute shared key:
+
+K = B^a mod p = A^b mod p
+
+markdown
+Copy code
+
+### **🔐 DHKE Visual Diagram**
+lua
+Copy code
+    Public Network
+-------------------------
+   α, p (shared values)
+-------------------------
+
+ Alice (Private a)            Bob (Private b)
+ -----------------            -----------------
+   A = α^a mod p   --->      Receives A
+                             Computes K = A^b mod p
+
+   Receives B      <---      B = α^b mod p
+   Computes K = B^a mod p
+Shared Secret Key (same on both sides)
+
+yaml
+Copy code
+
+---
+
+## **📂 Project Structure**
+crypto_tool.py
 README.md
 
+yaml
+Copy code
 
 ---
 
-## 🛠️ **How to Run the Program**
+## **📥 Requirements**
 
-### 1. Save the Script
-Save the Python code as:
+No external libraries needed — pure Python.  
 
+Just ensure you have:
 
+Python 3.x installed
 
-caesar_cipher.py
+yaml
+Copy code
 
+---
 
-### 2. Open Terminal / Command Prompt
-Navigate to the folder:
+## **▶️ How to Run**
 
-```bash
-cd path/to/your/file
+### **1️⃣ Save the file**
+Save your script as:
 
-3. Run the Program
-python caesar_cipher.py
+dhke.py
 
+yaml
+Copy code
+(or any name you prefer)
 
-or
+---
 
-python3 caesar_cipher.py
+### **2️⃣ Open terminal**
+Example:
 
-📌 Usage Example
-Encryption
-Enter text: HacK
-Enter key: 3
-Ciphertext: KdfN
+cd C:\Users\akshi\Downloads\CC
 
-Decryption
-Enter text: KdfN
-Enter key: 3
-Decrypted plaintext: HacK
+yaml
+Copy code
 
-Brute Force Attack
-Enter ciphertext: KdfN
-Key 0: KdfN
-Key 1: JceM
-Key 2: IbdL
-Key 3: HacK   <-- correct key
-...
+---
 
-🧠 Concepts Demonstrated
+### **3️⃣ Run the program**
+python dhke.py
 
-Classical Cryptography
+yaml
+Copy code
 
-Substitution Ciphers
+---
 
-Brute-force Cryptanalysis
+## **🖥 Program Menu**
+When the program starts:
 
-ASCII Shifting Logic
+===== Crypto Tool =====
 
-Python Control Structures
+Modular Exponentiation (Square & Multiply)
 
-📄 License
+Diffie-Hellman Key Exchange
 
-This project is created for Introduction to Information Security coursework.
+Exit
+
+yaml
+Copy code
+
+Choose an option to begin.
+
+---
+
+## **📘 Code Summary**
+
+The program includes:
+
+### **🔹 is_prime(n)**
+Checks if input is a valid prime.
+
+### **🔹 get_int_in_range()**
+Validates numeric input within a range.
+
+### **🔹 square_and_multiply()**
+Efficient modular exponentiation.
+
+### **🔹 run_modexp()**
+User flow for modular exponentiation.
+
+### **🔹 run_dhke()**
+Full DHKE with:  
+- Prime validation  
+- Alpha validation  
+- Public key generation  
+- Shared secret derivation
+
+### **🔹 menu()**
+Main interface loop.
+
+---
+
+## **📸 Example Output**
+--- Diffie-Hellman Key Exchange ---
+Enter prime modulus p (2–10000): 23
+Enter base (alpha) (2–21): 8
+Enter Alice's private key a (1–1000): 19
+Enter Bob's private key b (1–1000): 2
+
+Alice's public key A = 4
+Bob's public key B = 18
+
+Alice computes shared key = 16
+Bob computes shared key = 16
+
+Shared secret key = 16
+
+yaml
+Copy code
+
+---
+
+## **📝 Full Code (for reference)**
+
+(You already provided it — no need to include inside README unless you want a "Code" section.)
+
+---
+
+## **🎯 Conclusion**
+
+This Crypto Tool provides a clean, interactive way to learn and test:
+
+- Fast modular exponentiation  
+- Secure shared-secret generation with Diffie–Hellman  
+- Validation of primes, alpha, and user keys  
+
+Perfect for cybersecurity coursework and cryptographic demonstrations.
